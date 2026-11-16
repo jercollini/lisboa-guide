@@ -1,6 +1,7 @@
 import type { GuideConfig } from '../types'
 
 export const guide: GuideConfig = {
+  design: 'revista',
   brand: 'Viajes J.R. Collini',
   city: 'Lisboa',
   country: 'Portugal',
