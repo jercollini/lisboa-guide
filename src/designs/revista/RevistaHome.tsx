@@ -213,7 +213,7 @@ export default function RevistaHome() {
 
       <section className="rv-help" aria-labelledby="rv-help">
         <h2 id="rv-help">¿Algo no va bien?</h2>
-        <p>Teléfonos de emergencia y del consulado, a un toque.</p>
+        <p>Teléfonos de emergencia y de ayuda, a un toque.</p>
         <Link to="/emergencias" className="rv-btn rv-btn--light">
           <Icon name="phone" size={18} /> Ver emergencias
         </Link>

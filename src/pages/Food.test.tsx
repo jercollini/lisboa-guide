@@ -11,9 +11,10 @@ describe('Food', () => {
     }
   })
 
+  // A guide may have no spots at all (queryAll returns [] instead of throwing).
   it('links only the dishes that have a spot', () => {
     render(<Food />)
-    expect(screen.getAllByRole('link', { name: /Cómo llegar/ })).toHaveLength(
+    expect(screen.queryAllByRole('link', { name: /Cómo llegar/ })).toHaveLength(
       dishes.filter((d) => d.spot).length,
     )
   })

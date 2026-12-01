@@ -348,6 +348,8 @@
   box-shadow: var(--shadow-sm);
 }
 .emergency-item .phrase__de { font-size: 1.5rem; }
+/* Long addresses must wrap instead of pushing the call button off screen. */
+.emergency-item > div { min-width: 0; overflow-wrap: anywhere; }
 .emergency-call {
   display: inline-flex;
   align-items: center;
