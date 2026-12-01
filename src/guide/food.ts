@@ -76,17 +76,6 @@ export const dishes: Dish[] = [
     tip: 'Se toma de pie en la barra, con mostaza y una cerveza o un café. Ideal para una comida rápida entre visitas.',
   },
   {
-    id: 'travesseiro',
-    name: 'Travesseiro de Sintra',
-    nameEs: 'Almohadita de hojaldre',
-    kind: 'Dulce',
-    description:
-      'Hojaldre alargado relleno de crema de almendra y huevo, espolvoreado con azúcar. El dulce típico de Sintra.',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/7/75/Piriquita_%2814401986732%29.jpg',
-    tip: 'Perfecto para la escapada a Sintra: probadlo junto a las «queijadas», el otro dulce del pueblo.',
-    spot: { name: 'Piriquita', area: 'Centro histórico de Sintra', lat: 38.7978, lng: -9.3893 },
-  },
-  {
     id: 'ginjinha',
     name: 'Ginjinha',
     nameEs: 'Licor de guindas',

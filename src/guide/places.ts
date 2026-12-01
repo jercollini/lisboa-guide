@@ -158,16 +158,4 @@ export const places: Place[] = [
     image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Lisbon_Oceanarium_%2834535938846%29.jpg/960px-Lisbon_Oceanarium_%2834535938846%29.jpg',
     tip: 'Se llega en metro, línea roja, hasta Oriente.',
   },
-  {
-    id: 'pena',
-    name: 'Palacio da Pena (Sintra)',
-    category: 'Excursión',
-    description:
-      'Palacio romántico de colores sobre un monte cubierto de bosque, en Sintra, a unos 40 minutos en tren. Patrimonio de la Humanidad.',
-    address: 'Estrada da Pena, 2710-609 Sintra',
-    lat: 38.7876,
-    lng: -9.3906,
-    image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Sintra_-_Palacio_da_Pena_%2820332995770%29.jpg/960px-Sintra_-_Palacio_da_Pena_%2820332995770%29.jpg',
-    tip: 'Comprad la entrada con hora por internet y subid desde el centro de Sintra en el autobús 434: la cuesta a pie es muy dura.',
-  },
 ]
