@@ -8,7 +8,7 @@ import { phraseGroups } from '../../guide/phrases'
 import { emergencyContacts, emergencyTips } from '../../guide/emergency'
 import Icon from '../../components/Icon'
 import BigImg from '../BigImg'
-import { mapsUrl, pad, placeById } from '../shared'
+import { dayDate, eventImage, eventSpot, mapsUrl, pad, placeById, tripRange } from '../shared'
 
 export function RvPage({ kicker, title, intro, children }: { kicker: string; title: string; intro?: string; children: ReactNode }) {
   return (
@@ -91,7 +91,10 @@ export function RvItinerary() {
               {pad(d.day)}
             </span>
             <div>
-              <p className="rv-label">Día {d.day}</p>
+              <p className="rv-label">
+                Día {d.day}
+                {dayDate(d.day) && ` · ${dayDate(d.day)}`}
+              </p>
               <h2 id={`h-dia-${d.day}`} className="rv-chapter__title">
                 {d.title}
               </h2>
@@ -235,6 +238,49 @@ export function RvEmergency() {
           ))}
         </ul>
       </section>
+    </RvPage>
+  )
+}
+
+export function RvSeason() {
+  const season = guide.season
+  if (!season) return null
+  const range = tripRange()
+  return (
+    <RvPage kicker={range ? `Temporada · ${range}` : 'Temporada'} title={season.name} intro={season.intro}>
+      <section className="rv-tips rv-season__notices" aria-labelledby="h-aviso">
+        <h2 id="h-aviso">A tener en cuenta</h2>
+        <ul>
+          {season.notices.map((n) => (
+            <li key={n.title}>
+              <strong>{n.title}.</strong> {n.body}
+            </li>
+          ))}
+        </ul>
+      </section>
+      {season.events.map((e, i) => {
+        const spot = eventSpot(e)
+        return (
+          <section key={e.id} id={e.id} className="rv-feature" aria-labelledby={`h-${e.id}`}>
+            {eventImage(e) && <Photo src={eventImage(e)} name={e.name} className="rv-feature__photo" />}
+            <div className="rv-feature__body">
+              <p className="rv-feature__meta">
+                <span className="rv-feature__num">{pad(i + 1)}</span>
+                <span className="rv-label">{e.kind}</span>
+              </p>
+              <h2 id={`h-${e.id}`} className="rv-feature__title">
+                {e.name}
+              </h2>
+              <p className="rv-address">
+                <Icon name="calendar" size={16} /> {e.when}
+              </p>
+              <p className="rv-feature__text">{e.description}</p>
+              {e.tip && <Tip>{e.tip}</Tip>}
+              {spot && <Directions lat={spot.lat} lng={spot.lng} />}
+            </div>
+          </section>
+        )
+      })}
     </RvPage>
   )
 }

@@ -60,4 +60,36 @@ describe('guide data', () => {
     expect(phraseGroups.flatMap((g) => g.items).length).toBeGreaterThanOrEqual(10)
     expect(emergencyContacts.some((c) => c.phone === '112')).toBe(true)
   })
+
+  it('has trip dates that match the number of days, when set', () => {
+    if (!guide.dates) return
+    const { from, to } = guide.dates
+    for (const d of [from, to]) {
+      expect(d).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+      expect(Number.isNaN(Date.parse(d)), `invalid date ${d}`).toBe(false)
+    }
+    const span = (Date.parse(to) - Date.parse(from)) / 86_400_000 + 1
+    expect(span, 'dates must cover exactly guide.days days').toBe(guide.days)
+  })
+
+  it('has a complete season section, when set', () => {
+    const season = guide.season
+    if (!season) return
+    expect(season.name).toBeTruthy()
+    expect(season.intro).toBeTruthy()
+    expect(season.notices.length).toBeGreaterThanOrEqual(1)
+    expect(season.events.length).toBeGreaterThanOrEqual(1)
+    const ids = season.events.map((e) => e.id)
+    expect(new Set(ids).size).toBe(ids.length)
+    const placeIds = new Set(places.map((p) => p.id))
+    for (const e of season.events) {
+      expect(e.when, `${e.name} needs "when"`).toBeTruthy()
+      if (e.placeId) expect(placeIds, `unknown placeId ${e.placeId}`).toContain(e.placeId)
+      if (e.image) expect(e.image).toMatch(/^https:\/\//)
+      if (e.lat != null || e.lng != null) {
+        expect(e.lat != null && e.lng != null, `${e.name} needs both lat and lng`).toBe(true)
+        expect(near(e.lat!, e.lng!), `${e.name} is far from ${guide.city}`).toBe(true)
+      }
+    }
+  })
 })

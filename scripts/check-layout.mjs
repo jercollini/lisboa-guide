@@ -13,7 +13,8 @@ import { chromium } from 'playwright'
 import { createServer } from 'vite'
 
 const DESIGNS = ['app', 'revista', 'ruta']
-const ROUTES = ['', 'plan', 'lugares', 'comida', 'transporte', 'frases', 'emergencias', 'mapa']
+// 'temporada' only exists in guides with a season; elsewhere it shows the home page.
+const ROUTES = ['', 'plan', 'temporada', 'lugares', 'comida', 'transporte', 'frases', 'emergencias', 'mapa']
 const WIDTHS = [390, 320]
 
 const dirs = process.argv.slice(2).filter((a) => !a.startsWith('-'))

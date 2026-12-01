@@ -8,10 +8,12 @@ import Phrases from './pages/Phrases'
 import Emergency from './pages/Emergency'
 import MapPage from './pages/MapPage'
 import Itinerary from './pages/Itinerary'
+import Season from './pages/Season'
 import RevistaApp from './designs/revista/RevistaApp'
 import RutaApp from './designs/ruta/RutaApp'
 import { resolveDesign } from './designs/shared'
 import type { Design } from './types'
+import { guide } from './guide/config'
 
 export default function App({ design = resolveDesign() }: { design?: Design }) {
   if (design === 'revista') return <RevistaApp />
@@ -21,6 +23,7 @@ export default function App({ design = resolveDesign() }: { design?: Design }) {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/plan" element={<Itinerary />} />
+        {guide.season && <Route path="/temporada" element={<Season />} />}
         <Route path="/lugares" element={<Places />} />
         <Route path="/comida" element={<Food />} />
         <Route path="/restaurantes" element={<Navigate to="/comida" replace />} />

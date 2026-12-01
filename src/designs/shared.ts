@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { guide } from '../guide/config'
 import { places } from '../guide/places'
 import { itinerary } from '../guide/itinerary'
-import type { Design } from '../types'
+import type { Design, SeasonEvent } from '../types'
 
 export const DESIGNS: Design[] = ['app', 'revista', 'ruta']
 
@@ -46,7 +46,14 @@ export function useLocalTime() {
   return time
 }
 
-export const SECTIONS = [
+export interface Section {
+  to: string
+  label: string
+  short: string
+  icon: string
+}
+
+const BASE_SECTIONS: Section[] = [
   { to: '/plan', label: 'Plan día a día', short: 'Plan', icon: 'calendar' },
   { to: '/lugares', label: 'Lugares imprescindibles', short: 'Lugares', icon: 'places' },
   { to: '/comida', label: 'Comida típica', short: 'Comer', icon: 'food' },
@@ -54,7 +61,15 @@ export const SECTIONS = [
   { to: '/frases', label: 'Frases útiles', short: 'Frases', icon: 'phrases' },
   { to: '/mapa', label: 'Mapa', short: 'Mapa', icon: 'map' },
   { to: '/emergencias', label: 'Emergencias', short: 'SOS', icon: 'sos' },
-] as const
+]
+
+/** Sections of the guide; the season one, if any, goes right after the plan. */
+export const sectionsFor = (seasonName?: string): Section[] =>
+  seasonName
+    ? [BASE_SECTIONS[0], { to: '/temporada', label: seasonName, short: 'Temporada', icon: 'star' }, ...BASE_SECTIONS.slice(1)]
+    : BASE_SECTIONS
+
+export const SECTIONS = sectionsFor(guide.season?.name)
 
 export const titleFor = (path: string) => SECTIONS.find((s) => s.to === path)?.label
 
@@ -66,4 +81,39 @@ export function useScrollOnRoute(pathname: string, search: string) {
     if (el) el.scrollIntoView({ block: 'start' })
     else window.scrollTo(0, 0)
   }, [pathname, search])
+}
+
+// ---- Trip dates and season ----
+
+const parseDay = (iso: string) => {
+  const [y, m, d] = iso.split('-').map(Number)
+  return new Date(Date.UTC(y, m - 1, d))
+}
+const fmt = (opts: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('es-ES', { ...opts, timeZone: 'UTC' })
+const dayMonth = fmt({ day: 'numeric', month: 'short' })
+const weekdayDayMonth = fmt({ weekday: 'short', day: 'numeric', month: 'short' })
+const clean = (s: string) => s.replace(/\./g, '').replace(',', '')
+
+/** Days between two YYYY-MM-DD dates, both included. */
+export const spanDays = (from: string, to: string) =>
+  Math.round((parseDay(to).getTime() - parseDay(from).getTime()) / 86_400_000) + 1
+
+/** "29 dic – 2 ene", or undefined when the guide has no dates. */
+export const tripRange = (dates = guide.dates) =>
+  dates && `${clean(dayMonth.format(parseDay(dates.from)))} – ${clean(dayMonth.format(parseDay(dates.to)))}`
+
+/** "lun 29 dic" for itinerary day n (1-based), or undefined without dates. */
+export const dayDate = (n: number, dates = guide.dates) => {
+  if (!dates) return undefined
+  const d = parseDay(dates.from)
+  d.setUTCDate(d.getUTCDate() + n - 1)
+  return clean(weekdayDayMonth.format(d))
+}
+
+/** Photo and location of a season event: its own, or its place's. */
+export const eventImage = (e: SeasonEvent) => e.image ?? (e.placeId ? placeById.get(e.placeId)?.image : undefined)
+export const eventSpot = (e: SeasonEvent) => {
+  const p = e.placeId ? placeById.get(e.placeId) : undefined
+  if (p) return { lat: p.lat, lng: p.lng, name: p.name }
+  return e.lat != null && e.lng != null ? { lat: e.lat, lng: e.lng, name: undefined } : undefined
 }

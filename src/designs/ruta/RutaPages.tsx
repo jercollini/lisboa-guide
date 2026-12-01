@@ -8,7 +8,7 @@ import { phraseGroups } from '../../guide/phrases'
 import { emergencyContacts, emergencyTips } from '../../guide/emergency'
 import Icon from '../../components/Icon'
 import BigImg from '../BigImg'
-import { dayImage, mapsUrl, placeById } from '../shared'
+import { dayDate, dayImage, eventImage, eventSpot, mapsUrl, placeById, tripRange } from '../shared'
 
 export function RtPage({ title, intro, children }: { title: string; intro?: string; children: ReactNode }) {
   return (
@@ -83,7 +83,10 @@ export function RtItinerary() {
           <div className="rt-day__banner">
             <BigImg src={dayImage(d.day)} alt="" loading="lazy" />
             <div>
-              <span className="rt-day__n">Día {d.day}</span>
+              <span className="rt-day__n">
+                Día {d.day}
+                {dayDate(d.day) && ` · ${dayDate(d.day)}`}
+              </span>
               <h2 id={`rt-h-${d.day}`}>{d.title}</h2>
               {d.summary && <p>{d.summary}</p>}
             </div>
@@ -216,6 +219,60 @@ export function RtEmergency() {
             <li key={t}>{t}</li>
           ))}
         </ul>
+      </section>
+    </RtPage>
+  )
+}
+
+export function RtSeason() {
+  const season = guide.season
+  if (!season) return null
+  const range = tripRange()
+  return (
+    <RtPage title={season.name} intro={season.intro}>
+      {range && <p className="rt-k rt-season__dates">Vuestras fechas · {range}</p>}
+      <section aria-labelledby="rt-aviso">
+        <h2 id="rt-aviso" className="rt-sec__title">
+          A tener en cuenta
+        </h2>
+        <div className="rt-stack">
+          {season.notices.map((n) => (
+            <article key={n.title} className="rt-panel">
+              <h3>{n.title}</h3>
+              <p>{n.body}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+      <section aria-labelledby="rt-especial">
+        <h2 id="rt-especial" className="rt-sec__title">
+          Qué hay especial
+        </h2>
+        <div className="rt-cards">
+          {season.events.map((e) => {
+            const image = eventImage(e)
+            const spot = eventSpot(e)
+            return (
+              <article key={e.id} id={e.id} className="rt-card">
+                {image && (
+                  <div className="rt-card__media rt-card__media--food">
+                    <Photo src={image} name={e.name} className="rt-card__img" />
+                  </div>
+                )}
+                <div className="rt-card__body">
+                  <span className="rt-tag rt-tag--solid">{e.kind}</span>
+                  <h3 className="rt-card__title">{e.name}</h3>
+                  <p className="rt-addr">
+                    <Icon name="calendar" size={16} /> {e.when}
+                  </p>
+                  <p>{e.description}</p>
+                  {e.tip && <Tip>{e.tip}</Tip>}
+                  {spot && <Go lat={spot.lat} lng={spot.lng} />}
+                </div>
+              </article>
+            )
+          })}
+        </div>
       </section>
     </RtPage>
   )

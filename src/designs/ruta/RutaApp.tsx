@@ -4,7 +4,7 @@ import Icon from '../../components/Icon'
 import MapPage from '../../pages/MapPage'
 import { useScrollOnRoute } from '../shared'
 import RutaHome from './RutaHome'
-import { RtEmergency, RtFood, RtItinerary, RtPage, RtPhrases, RtPlaces, RtTransport } from './RutaPages'
+import { RtEmergency, RtFood, RtItinerary, RtPage, RtPhrases, RtPlaces, RtSeason, RtTransport } from './RutaPages'
 import './ruta.css'
 
 const dock = [
@@ -45,6 +45,7 @@ export default function RutaApp() {
         <Routes>
           <Route path="/" element={<RutaHome />} />
           <Route path="/plan" element={<RtItinerary />} />
+          {guide.season && <Route path="/temporada" element={<RtSeason />} />}
           <Route path="/lugares" element={<RtPlaces />} />
           <Route path="/comida" element={<RtFood />} />
           <Route path="/restaurantes" element={<Navigate to="/comida" replace />} />

@@ -4,9 +4,11 @@ import BlurText from '../components/BlurText'
 import Reveal from '../components/Reveal'
 import Icon from '../components/Icon'
 import { guide } from '../guide/config'
+import { tripRange } from '../designs/shared'
 
 const menu = [
   { to: '/plan', icon: 'calendar', label: 'Plan día a día' },
+  ...(guide.season ? [{ to: '/temporada', icon: 'star', label: guide.season.name }] : []),
   { to: '/lugares', icon: 'places', label: 'Lugares imprescindibles' },
   { to: '/comida', icon: 'food', label: 'Comida típica' },
   { to: '/transporte', icon: 'transport', label: 'Cómo moverse' },
@@ -16,6 +18,7 @@ const menu = [
 ]
 
 export default function Home() {
+  const range = tripRange()
   return (
     <div>
       <section className="hero">
@@ -30,6 +33,7 @@ export default function Home() {
             <BlurText text={guide.city} />
           </h1>
           <p className="hero__subtitle">{guide.tagline}</p>
+          {range && <p className="hero__dates">{range}</p>}
         </div>
       </section>
 

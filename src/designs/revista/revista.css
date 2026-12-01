@@ -395,3 +395,6 @@ html[data-design='revista'] :focus-visible { outline: 2px solid var(--rv-red); o
 @media (prefers-reduced-motion: reduce) {
   .rv *, .rv-index, .rv-index * { animation: none !important; transition: none !important; }
 }
+
+/* ---- Season section ---- */
+.rv-season__notices { margin: 0 0 40px; }

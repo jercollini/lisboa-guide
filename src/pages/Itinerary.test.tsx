@@ -8,7 +8,8 @@ describe('Itinerary', () => {
     render(<Itinerary />)
     for (const day of itinerary) {
       expect(screen.getByRole('heading', { name: day.title })).toBeInTheDocument()
-      expect(screen.getByText(`Día ${day.day}`)).toBeInTheDocument()
+      // With trip dates the badge reads "Día 1 · mar 29 dic".
+      expect(screen.getByText(new RegExp(`^Día ${day.day}( ·|$)`))).toBeInTheDocument()
     }
   })
 })

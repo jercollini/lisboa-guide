@@ -24,6 +24,16 @@ export interface GuideConfig {
   /** IANA timezone, e.g. "Europe/Lisbon" (used by the weather widget). */
   timezone: string
   mapZoom: number
+  /**
+   * Trip dates (YYYY-MM-DD, both included). Optional: when set, the hero shows
+   * them and each itinerary day gets its date. Must span exactly `days` days.
+   */
+  dates?: { from: string; to: string }
+  /**
+   * What makes these dates special in the city (Christmas, Holy Week, a big
+   * festival…). Optional: when set, the guide gets its own section for it.
+   */
+  season?: Season
   /** Local language name in Spanish, e.g. "portugués". */
   language: string
   /** Intro paragraph for each section. */
@@ -113,4 +123,40 @@ export interface ItineraryDay {
   title: string
   summary?: string
   stops: ItineraryStop[]
+}
+
+/** A practical heads-up for the trip dates: closures, holiday hours, crowds… */
+export interface SeasonNotice {
+  title: string
+  body: string
+}
+
+/** Something special that happens in the city during the season. */
+export interface SeasonEvent {
+  id: string
+  name: string
+  /** Free text in Spanish: "31 de diciembre, a medianoche", "Todo diciembre". */
+  when: string
+  /** Free text in Spanish: Evento, Mercado, Tradición, Dulce típico… */
+  kind: string
+  description: string
+  tip?: string
+  /** Where it happens, if it is one of the guide places. */
+  placeId?: string
+  /** Where it happens, when it is not one of the places. */
+  lat?: number
+  lng?: number
+  /** Wikimedia photo (from scripts/wiki-image.mjs); falls back to the place's. */
+  image?: string
+}
+
+export interface Season {
+  /** Section name, e.g. "Navidad y Fin de Año", "Semana Santa", "Fallas". */
+  name: string
+  /** Paragraph that opens the section. */
+  intro: string
+  /** Things to plan around on those dates (at least one). */
+  notices: SeasonNotice[]
+  /** What is special on those dates (at least one). */
+  events: SeasonEvent[]
 }

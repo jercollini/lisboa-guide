@@ -6,7 +6,7 @@ import { dishes } from '../../guide/food'
 import { describe, useWeather } from '../../components/WeatherWidget'
 import Icon from '../../components/Icon'
 import BigImg from '../BigImg'
-import { SECTIONS, dayImage, pad, useLocalTime } from '../shared'
+import { SECTIONS, dayDate, dayImage, eventImage, pad, tripRange, useLocalTime } from '../shared'
 
 const thumbs: Record<string, string | undefined> = {
   '/plan': dayImage(1),
@@ -22,6 +22,8 @@ export default function RevistaHome() {
     (Math.min(26, 118 / guide.city.length) * 620) / 100,
   )}px)`
   const dishList = dishes.filter((d) => d.image).slice(0, 4)
+  const range = tripRange()
+  const season = guide.season
 
   return (
     <>
@@ -38,6 +40,7 @@ export default function RevistaHome() {
           <p className="rv-cover__issue rv-cover__issue--rule">
             <span>
               {guide.days} {guide.days === 1 ? 'día' : 'días'}
+              {range && ` · ${range}`}
             </span>
             <span>{guide.brand}</span>
           </p>
@@ -109,7 +112,10 @@ export default function RevistaHome() {
                 {pad(d.day)}
               </span>
               <span className="rv-day__text">
-                <span className="rv-label">Día {d.day}</span>
+                <span className="rv-label">
+                  Día {d.day}
+                  {dayDate(d.day) && ` · ${dayDate(d.day)}`}
+                </span>
                 <span className="rv-day__title">{d.title}</span>
                 {d.summary && <span className="rv-day__summary">{d.summary}</span>}
               </span>
@@ -120,6 +126,34 @@ export default function RevistaHome() {
           ))}
         </div>
       </section>
+
+      {season && (
+        <section className="rv-block" aria-labelledby="rv-season">
+          <div className="rv-block__head">
+            <h2 id="rv-season" className="rv-block__title">
+              {season.name}
+            </h2>
+            <Link className="rv-more" to="/temporada">
+              Ver todo
+            </Link>
+          </div>
+          <ul className="rv-dishes">
+            {season.events.slice(0, 4).map((e) => (
+              <li key={e.id}>
+                <Link to={`/temporada?go=${e.id}`} className="rv-dishes__card">
+                  {eventImage(e) && (
+                    <span className="rv-dishes__photo">
+                      <img src={eventImage(e)} alt="" loading="lazy" />
+                    </span>
+                  )}
+                  <span className="rv-dishes__name">{e.name}</span>
+                  <span className="rv-dishes__gloss">{e.when}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <section className="rv-block rv-block--bleed" aria-labelledby="rv-places">
         <div className="rv-block__head">

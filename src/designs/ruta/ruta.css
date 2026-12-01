@@ -299,3 +299,8 @@ html[data-design='ruta'] :focus-visible { outline: 2px solid var(--rt-amber); ou
 @media (prefers-reduced-motion: reduce) {
   .rt *, .rt { animation: none !important; transition: none !important; }
 }
+
+/* ---- Season section ---- */
+.rt-panel h3 { font: 700 1.1rem/1.2 var(--rt-display); margin: 0 0 8px; }
+.rt-season__dates { display: block; margin: -4px 0 18px; }
+.rt-card__body h3.rt-card__title { margin: 8px 0 6px; overflow-wrap: anywhere; }

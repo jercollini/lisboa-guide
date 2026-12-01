@@ -7,9 +7,10 @@ import { dishes } from '../../guide/food'
 import { describe, useWeather } from '../../components/WeatherWidget'
 import Icon from '../../components/Icon'
 import BigImg from '../BigImg'
-import { mapsUrl, placeById, useLocalTime } from '../shared'
+import { dayDate, eventImage, mapsUrl, placeById, tripRange, useLocalTime } from '../shared'
 
 const more = [
+  ...(guide.season ? [{ to: '/temporada', label: guide.season.name, icon: 'star' }] : []),
   { to: '/transporte', label: 'Cómo moverse', icon: 'transport' },
   { to: '/frases', label: 'Frases útiles', icon: 'phrases' },
   { to: '/mapa', label: 'Mapa', icon: 'map' },
@@ -22,6 +23,8 @@ export default function RutaHome() {
   const [day, setDay] = useState(itinerary[0]?.day ?? 1)
   const current = itinerary.find((d) => d.day === day)
   const tasty = dishes.filter((d) => d.image).slice(0, 6)
+  const range = tripRange()
+  const season = guide.season
 
   return (
     <>
@@ -33,7 +36,7 @@ export default function RutaHome() {
             <span>
               {guide.days} {guide.days === 1 ? 'día' : 'días'}
             </span>
-            <span>{places.length} lugares</span>
+            {range ? <span>{range}</span> : <span>{places.length} lugares</span>}
           </p>
           <h1 className="rt-hero__city">{guide.city}</h1>
           <p className="rt-hero__tagline">{guide.tagline}</p>
@@ -94,6 +97,7 @@ export default function RutaHome() {
         </div>
         {current && (
           <div className="rt-daypanel" id="rt-daypanel" role="tabpanel" aria-labelledby={`rt-tab-${day}`} key={day}>
+            {dayDate(current.day) && <span className="rt-k">{dayDate(current.day)}</span>}
             <h3 className="rt-daypanel__title">{current.title}</h3>
             {current.summary && <p className="rt-daypanel__summary">{current.summary}</p>}
             <ol className="rt-route">
@@ -122,6 +126,30 @@ export default function RutaHome() {
           </div>
         )}
       </section>
+
+      {season && (
+        <section className="rt-sec rt-sec--bleed" aria-labelledby="rt-season">
+          <div className="rt-sec__head">
+            <h2 id="rt-season">{season.name}</h2>
+            <Link to="/temporada" className="rt-link">
+              Ver todo
+            </Link>
+          </div>
+          <ul className="rt-stories">
+            {season.events.map((e) => (
+              <li key={e.id}>
+                <Link to={`/temporada?go=${e.id}`} className="rt-story">
+                  {eventImage(e) ? <BigImg src={eventImage(e)!} alt="" loading="lazy" /> : <span className="rt-missing" aria-hidden="true" />}
+                  <span className="rt-story__text">
+                    <span className="rt-tag">{e.when}</span>
+                    <strong>{e.name}</strong>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <section className="rt-sec rt-sec--bleed" aria-labelledby="rt-places">
         <div className="rt-sec__head">

@@ -4,7 +4,7 @@ import { guide } from '../../guide/config'
 import { SECTIONS, pad, useScrollOnRoute } from '../shared'
 import MapPage from '../../pages/MapPage'
 import RevistaHome from './RevistaHome'
-import { RvEmergency, RvFood, RvItinerary, RvPhrases, RvPlaces, RvTransport, RvPage } from './RevistaPages'
+import { RvEmergency, RvFood, RvItinerary, RvPhrases, RvPlaces, RvSeason, RvTransport, RvPage } from './RevistaPages'
 import './revista.css'
 
 // "Revista": an editorial travel magazine. No tab bar: a full-screen index
@@ -45,6 +45,7 @@ export default function RevistaApp() {
         <Routes>
           <Route path="/" element={<RevistaHome />} />
           <Route path="/plan" element={<RvItinerary />} />
+          {guide.season && <Route path="/temporada" element={<RvSeason />} />}
           <Route path="/lugares" element={<RvPlaces />} />
           <Route path="/comida" element={<RvFood />} />
           <Route path="/restaurantes" element={<Navigate to="/comida" replace />} />

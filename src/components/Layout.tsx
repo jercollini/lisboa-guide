@@ -8,6 +8,7 @@ import '../App.css'
 const titles: Record<string, string> = {
   '/': guide.brand,
   '/plan': 'Plan día a día',
+  ...(guide.season ? { '/temporada': guide.season.name } : {}),
   '/lugares': 'Lugares imprescindibles',
   '/comida': 'Comida típica',
   '/transporte': 'Cómo moverse',

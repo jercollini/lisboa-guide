@@ -3,6 +3,7 @@ import { itinerary } from '../guide/itinerary'
 import { places } from '../guide/places'
 import Reveal from '../components/Reveal'
 import Icon from '../components/Icon'
+import { dayDate } from '../designs/shared'
 
 const placeById = new Map(places.map((p) => [p.id, p]))
 
@@ -14,7 +15,10 @@ export default function Itinerary() {
         <Reveal key={day.day} delay={i * 50}>
           <section className="day" aria-labelledby={`day-${day.day}`}>
             <header className="day__header">
-              <span className="day__badge">Día {day.day}</span>
+              <span className="day__badge">
+                Día {day.day}
+                {dayDate(day.day) && ` · ${dayDate(day.day)}`}
+              </span>
               <h2 id={`day-${day.day}`}>{day.title}</h2>
               {day.summary && <p className="day__summary">{day.summary}</p>}
             </header>
