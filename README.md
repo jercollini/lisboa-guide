@@ -1,6 +1,7 @@
-# Lisboa en 3 días
+# Lisboa en Navidad
 
-Travel guide site for a 3-day trip to Lisbon, by **Viajes J.R. Collini**.
+Travel guide site for a Christmas and New Year trip to Lisbon
+(29 Dec 2026 – 2 Jan 2027, 5 days), by **Viajes J.R. Collini**.
 Generated from the private `travel-guide-kit`.
 
 Live: https://jercollini.github.io/lisboa-guide/
