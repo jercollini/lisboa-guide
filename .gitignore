@@ -6,3 +6,6 @@ dist-ssr
 npm-debug.log*
 coverage
 .taste-skill/
+# Secretos: nunca al repo
+.env*
+!.env.example
